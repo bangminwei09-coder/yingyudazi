@@ -1,0 +1,134 @@
+<!-- 📊 网站统计代码模板 -->
+<!-- 复制以下代码到 index.html 的 <head> 部分 -->
+
+<!-- Google Analytics 4 (替换 GA_MEASUREMENT_ID 为你的实际ID) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=GA_MEASUREMENT_ID"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  
+  gtag('config', 'GA_MEASUREMENT_ID', {
+    // 隐私设置
+    'anonymize_ip': true,
+    'allow_google_signals': false,
+    'allow_ad_personalization_signals': false
+  });
+  
+  // 自定义事件跟踪（添加到相应的JavaScript函数中）
+  function trackTypingStart() {
+    gtag('event', 'typing_started', {
+      'event_category': 'engagement',
+      'event_label': 'typing_practice'
+    });
+  }
+  
+  function trackChapterComplete(dictionary, chapter) {
+    gtag('event', 'chapter_completed', {
+      'event_category': 'achievement',
+      'dictionary': dictionary,
+      'chapter': chapter
+    });
+  }
+  
+  function trackWPM(wpm) {
+    gtag('event', 'typing_speed', {
+      'event_category': 'performance',
+      'custom_parameter_wpm': wpm
+    });
+  }
+</script>
+
+<!-- Microsoft Clarity (替换 CLARITY_ID 为你的实际ID) -->
+<script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "CLARITY_ID");
+</script>
+
+<!-- 不蒜子统计（简单访问计数，无需注册） -->
+<script async src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
+
+<!-- 统计显示区域（添加到页面合适位置） -->
+<div class="stats-display" style="position: fixed; bottom: 10px; right: 10px; background: rgba(0,0,0,0.7); color: white; padding: 5px 10px; border-radius: 5px; font-size: 12px; z-index: 1000;">
+  <span id="busuanzi_container_site_uv" style="margin-right: 10px;">
+    访客：<span id="busuanzi_value_site_uv"></span>
+  </span>
+  <span id="busuanzi_container_site_pv">
+    浏览：<span id="busuanzi_value_site_pv"></span>
+  </span>
+</div>
+
+<!-- 隐私提示（GDPR合规） -->
+<div id="cookieNotice" style="display: none; position: fixed; bottom: 0; left: 0; right: 0; background: #333; color: white; padding: 15px; text-align: center; z-index: 9999;">
+  <p style="margin: 0 0 10px 0;">
+    本网站使用cookies和分析工具来改善用户体验。继续使用即表示您同意我们的数据使用政策。
+    <a href="javascript:void(0)" onclick="showPrivacyPolicy()" style="color: #4CAF50;">了解详情</a>
+  </p>
+  <button onclick="acceptCookies()" style="background: #4CAF50; color: white; border: none; padding: 8px 16px; border-radius: 4px; cursor: pointer;">
+    同意并继续
+  </button>
+  <button onclick="declineCookies()" style="background: transparent; color: white; border: 1px solid white; padding: 8px 16px; border-radius: 4px; cursor: pointer; margin-left: 10px;">
+    仅基本功能
+  </button>
+</div>
+
+<script>
+// Cookie同意管理
+function checkCookieConsent() {
+  if (!localStorage.getItem('cookieConsent')) {
+    document.getElementById('cookieNotice').style.display = 'block';
+  }
+}
+
+function acceptCookies() {
+  localStorage.setItem('cookieConsent', 'accepted');
+  document.getElementById('cookieNotice').style.display = 'none';
+  // 启用所有分析工具
+  enableAnalytics();
+}
+
+function declineCookies() {
+  localStorage.setItem('cookieConsent', 'declined');
+  document.getElementById('cookieNotice').style.display = 'none';
+  // 禁用分析工具
+  disableAnalytics();
+}
+
+function enableAnalytics() {
+  // 恢复Google Analytics
+  window['ga-disable-GA_MEASUREMENT_ID'] = false;
+}
+
+function disableAnalytics() {
+  // 禁用Google Analytics
+  window['ga-disable-GA_MEASUREMENT_ID'] = true;
+}
+
+function showPrivacyPolicy() {
+  alert('我们收集匿名的使用数据来改善网站功能，包括：访问时间、使用功能、设备类型等。我们不会收集个人身份信息。');
+}
+
+// 页面加载时检查
+document.addEventListener('DOMContentLoaded', checkCookieConsent);
+</script>
+
+<!-- 使用说明 -->
+<!--
+使用步骤：
+1. 注册 Google Analytics 账号，获取 GA_MEASUREMENT_ID
+2. 注册 Microsoft Clarity 账号，获取 CLARITY_ID  
+3. 将上述ID替换到代码中的对应位置
+4. 将整个代码块复制到 index.html 的 <head> 部分
+5. 在合适的地方调用跟踪函数，如：
+   - 开始打字时调用 trackTypingStart()
+   - 完成章节时调用 trackChapterComplete(dictionary, chapter)
+   - 计算WPM时调用 trackWPM(wpm)
+
+注意：
+- 不蒜子统计无需注册，会立即显示访问数据
+- Google Analytics 数据可能需要24小时后才能看到
+- Clarity 的热力图和录屏功能需要收集足够数据后才能使用
+-->
